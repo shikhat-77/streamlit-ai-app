@@ -1,0 +1,17 @@
+import streamlit as st
+import pandas as pd
+import numpy as np
+
+st.title("My First Streamlit App")
+
+# Create a slider to let the user choose a number
+num_points = st.slider("Select number of data points", 10, 100, 50)
+
+# Generate random data based on the slider input
+chart_data = pd.DataFrame(
+    np.random.randn(num_points, 2),
+    columns=['Metric A', 'Metric B']
+)
+
+# Render an interactive line chart
+st.line_chart(chart_data)
